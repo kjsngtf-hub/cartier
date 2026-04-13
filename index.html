@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: inherit;
+      }
+
+      #wrap {
+        width: 100%;
+        height: 100vh;
+        background: url(img/bg.jpg) no-repeat center / cover;
+        display: flex;
+        overflow-x: hidden;
+      }
+      #wrap .left {
+        width: 30%;
+      }
+      #wrap .right {
+        width: 70%;
+      }
+
+      /*left*/
+      .left h1 {
+        position: absolute;
+        left: 100px;
+        top: 200px;
+        text-align: center;
+      }
+      .left img {
+        display: block;
+      }
+      .left .txt {
+        font-size: 1.5rem;
+        position: absolute;
+        left: 100px;
+        top: 400px;
+      }
+      .left .txt span {
+        color: #6e512d;
+      }
+
+      /*right*/
+      .right {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .right li {
+        width: 15%;
+        color: #fff;
+        background: url(img/divider.png) no-repeat left center;
+        position: relative;
+      }
+      .right video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+      }
+      .right h2 {
+        position: absolute;
+        left: 10px;
+        top: 30%;
+        color: #64492b;
+      }
+      .right h3 {
+        position: absolute;
+        right: -100px;
+        top: 50%;
+        font-weight: normal;
+        opacity: 0;
+      }
+      .right p {
+        position: absolute;
+        right: -100px;
+        bottom: 100px;
+        text-align: right;
+        opacity: 0;
+      }
+
+      /*footer*/
+      footer {
+        width: 100%;
+        position: fixed;
+        left: 0px;
+        bottom: 0px;
+        display: flex;
+        justify-content: space-between;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 1rem;
+        color: #fff;
+        z-index: 10;
+      }
+      footer ul {
+        display: flex;
+        gap: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div class="left">
+        <h1>
+          <strong>Paris</strong>
+          <img src="img/logo.png" alt="logo" />
+        </h1>
+        <div class="txt">French Jewelry & <span>Watch Maker</span></div>
+      </div>
+      <ul class="right">
+        <li>
+          <h2>Jewelry1</h2>
+          <video src="img/vid1.mp4" autoplay loop muted></video>
+          <h3>Jewelry1</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+            numquam quae nobis, perferendis id reiciendis autem vero veniam
+            delectus? Asperiores quia, voluptates voluptatum cupiditate quidem
+            expedita nulla provident id possimus?
+          </p>
+        </li>
+        <li>
+          <h2>Jewelry2</h2>
+          <video src="img/vid2.mp4" autoplay loop muted></video>
+          <h3>Jewelry21</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+            numquam quae nobis, perferendis id reiciendis autem vero veniam
+            delectus? Asperiores quia, voluptates voluptatum cupiditate quidem
+            expedita nulla provident id possimus?
+          </p>
+        </li>
+        <li>
+          <h2>Jewelry3</h2>
+          <video src="img/vid3.mp4" autoplay loop muted></video>
+          <h3>Jewelry3</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+            numquam quae nobis, perferendis id reiciendis autem vero veniam
+            delectus? Asperiores quia, voluptates voluptatum cupiditate quidem
+            expedita nulla provident id possimus?
+          </p>
+        </li>
+        <li>
+          <h2>Jewelry4</h2>
+          <video src="img/vid4.mp4" autoplay loop muted></video>
+          <h3>Jewelry4</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+            numquam quae nobis, perferendis id reiciendis autem vero veniam
+            delectus? Asperiores quia, voluptates voluptatum cupiditate quidem
+            expedita nulla provident id possimus?
+          </p>
+        </li>
+      </ul>
+    </div>
+    <footer>
+      <ul>
+        <li><a href="#">sitemap</a></li>
+        <li><a href="#">contact</a></li>
+        <li><a href="#">community</a></li>
+      </ul>
+      <p>copyright 2026 cartier All right reserved</p>
+    </footer>
+    <script>
+      $(".right li").on("mouseenter", function () {
+        vid = $(this).find("video").get(0); //li에서 video찾음
+        vid.currentTime = 0; //0번 트랙으로 이동
+        vid.play(); //재생
+
+        $(this)
+          .stop()
+          .animate({ width: "35%" }, function () {
+            /*비디오보이게함*/
+            /*h3*/
+            /*p*/
+            $(this).find("video").stop().animate({ opacity: "0.8" });
+            $(this)
+              .find("h3")
+              .stop()
+              .animate({ opacity: "1", right: "10px" }, 1000);
+            $(this)
+              .find("p")
+              .stop()
+              .animate({ opacity: "1", right: "10px" }, 1500);
+          });
+      });
+
+      $(".right li").on("mouseleave", function () {
+        vid.pause();
+        $(this).stop().animate({ width: "15%" });
+        $("video").stop().animate({ opacity: "0" });
+        $("h3").stop().animate({ opacity: "0", right: "-100px" });
+        $("p").stop().animate({ opacity: "0", right: "-100px" });
+      });
+    </script>
+  </body>
+</html>

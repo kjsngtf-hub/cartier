@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+/* visual */
+
+#wrap {
+  width: 100%;
+  height: 100vh;
+  background: url(../img/bg.jpg) no-repeat center / cover;
+  display: flex;
+}
+#wrap .left {
+  width: 30%;
+}
+#wrap .right {
+  width: 70%;
+}
+
+/* left */
+
+.left h1 {
+  position: absolute;
+  left: 100px;
+  top: 200px;
+}
+.left img {
+  display: block;
+  /* 이미지 밑 떨어진다 */
+}
+
+.left h1 {
+}
+.left .txt {
+  font-size: 1.5rem;
+  position: absolute;
+  left: 100px;
+  top: 400px;
+}
+.left .txt span {
+  color: brown;
+}
+
+/* right */
+.right {
+  display: flex;
+}
+.right li {
+  width: 15%;
+  /* 임의값 */
+  /* 디플은 왼쪽부터 채워진다 그러나 오른쪽부터 하려면 */
+  justify-content: flex-end;
+}
+.right video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.right li {
+  color: #fff;
+  background: url(../img/divider.png) no-repeat left center;
+}
+.right h2 {
+  position: absolute;
+  left: 10px;
+  top: 30%;
+  color: #64492b;
+}
+.right li {
+  position: relative;
+}
+.right h3 {
+  position: absolute;
+  right: -100px;
+  opacity: 0;
+  top: 50%;
+  font-weight: normal;
+}
+.right p {
+  position: absolute;
+  /* right: 10px; */
+  /* 밑에 두 개 추가 */
+  right: -100px;
+  opacity: 0;
+  bottom: 100px;
+  text-align: right;
+}
+/* footer */
+footer {
+  width: 100%;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+  color: #fff;
+}
+footer ul {
+  display: flex;
+  gap: 1.5rem;
+}
